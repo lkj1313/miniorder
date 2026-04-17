@@ -24,6 +24,10 @@ public class ProductService {
         return new ProductResponse(saved);
     }
 
+    public ProductResponse getProduct(Long id) {
+        Product product = findProductById(id);
+        return new ProductResponse(product);
+    }
     public List<ProductResponse> getProducts() {
         return productRepository.findAll().stream()
                 .map(ProductResponse::new)
